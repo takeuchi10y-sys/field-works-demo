@@ -1,0 +1,286 @@
+/* ===== 色の決まり（名刺に合わせた3色） ===== */
+:root {
+  --green: #5f9a2e; /* 名刺の緑 */
+  --navy: #1f2a44; /* 名刺の濃い紺 */
+  --white: #ffffff;
+  --light: #f3f7ee; /* 背景用のうすい緑 */
+}
+
+/* ===== 全体 ===== */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+  color: var(--navy);
+  line-height: 1.8;
+}
+section {
+  padding: 64px 20px;
+}
+.inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+h2 {
+  text-align: center;
+  font-size: 1.6rem;
+  margin: 0 0 32px;
+}
+h2::after {
+  /* 見出しの下の緑の線 */
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: var(--green);
+  margin: 12px auto 0;
+}
+
+/* ===== ヘッダー ===== */
+header {
+  background: var(--white);
+  border-bottom: 1px solid #ddd;
+  padding: 12px 20px;
+}
+header .inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+.logo small {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--green);
+}
+nav a {
+  color: var(--navy);
+  text-decoration: none;
+  margin-left: 16px;
+  font-size: 0.9rem;
+}
+
+/* ===== トップ ===== */
+.hero {
+  /* 【仮】写真が届いたら background-image に差し替える */
+  background: linear-gradient(160deg, #7fb24a, #3e6b1f);
+  color: var(--white);
+  text-align: center;
+  padding: 120px 20px;
+}
+.hero h1 {
+  font-size: 2rem;
+  margin: 0 0 16px;
+}
+.hero p {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* ===== お困りごと ===== */
+.worry-list {
+  list-style: none;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0;
+}
+.worry-list li {
+  background: var(--light);
+  border-radius: 8px;
+  padding: 12px 16px 12px 48px;
+  margin-bottom: 12px;
+  position: relative;
+}
+.worry-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 16px;
+  color: var(--white);
+  background: var(--green);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 22px;
+  font-size: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.worry-message {
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: var(--green);
+  margin-top: 32px;
+}
+
+/* ===== 事業内容 ===== */
+.services {
+  background: var(--light);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--white);
+  border: 2px solid var(--green);
+  border-radius: 12px;
+  padding: 24px;
+}
+.card h3 {
+  margin: 0 0 8px;
+  color: var(--green);
+}
+.card p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* ===== 資格・所属 ===== */
+.qualifications ul {
+  max-width: 640px;
+  margin: 0 auto;
+  padding-left: 1.2em;
+}
+
+/* ===== ご依頼の流れ ===== */
+.steps {
+  list-style: none; /* 1. 2. の数字を消す（自分で丸い数字を作るため） */
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  counter-reset: step; /* 数を数える箱「step」を0にする */
+}
+.steps li {
+  counter-increment: step; /* 1つごとに step を1増やす */
+  background: var(--light);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.steps li::before {
+  content: counter(step); /* step の数字を表示する */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%; /* 正方形を丸にする */
+  background: var(--green);
+  color: var(--white);
+  font-weight: bold;
+  margin: 0 auto 12px;
+}
+.steps h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+.steps p {
+  margin: 0;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+/* ===== 会社概要 ===== */
+.about {
+  background: var(--light);
+}
+.about table {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background: var(--white);
+}
+.about th,
+.about td {
+  border-bottom: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+.about th {
+  width: 30%;
+  color: var(--green);
+}
+
+/* ===== お問い合わせ ===== */
+.contact {
+  text-align: center;
+}
+.contact a.button {
+  display: inline-block;
+  background: var(--green);
+  color: var(--white);
+  text-decoration: none;
+  padding: 14px 32px;
+  border-radius: 999px;
+  margin: 8px;
+  font-weight: bold;
+}
+
+/* ===== フッター ===== */
+footer {
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+  padding: 20px;
+  font-size: 0.8rem;
+}
+/* ===== スマホ用の電話ボタン ===== */
+.call-fixed {
+  display: none; /* パソコンでは出さない */
+}
+
+@media (max-width: 600px) {
+  /* 画面の幅が600px以下（スマホ）のときだけ */
+  .call-fixed {
+    display: block;
+    position: fixed; /* 画面に貼りつけて、スクロールしても動かない */
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    background: var(--green);
+    color: var(--white);
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 14px;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+  footer {
+    padding-bottom: 88px; /* ボタンでフッターの文字が隠れないように */
+  }
+}
+/* かたまりの途中で折り返さない */
+.nobr {
+  display: inline-block;
+}
+
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 1.6rem; /* スマホでは見出しを少し小さく */
+  }
+  h2 {
+    font-size: 1.3rem; /* スマホでは見出しを少し小さく */
+  }
+  header .inner {
+    flex-direction: column; /* 会社名とメニューを縦に並べる */
+    align-items: flex-start;
+    gap: 8px;
+  }
+  nav a {
+    margin-left: 0;
+    margin-right: 16px;
+  }
+}
