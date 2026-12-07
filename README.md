@@ -5,7 +5,7 @@
 
 ## 見る
 
-【GitHub Pagesで公開したら、ここにURLを書く】
+https://takeuchi10y-sys.github.io/field-works-demo/
 
 ## ページの構成
 
